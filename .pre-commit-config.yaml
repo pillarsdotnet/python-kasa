@@ -61,3 +61,11 @@ repos:
     language: system
     files: ^\.github/workflows/
     pass_filenames: false
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        # Scoped to this repository's own CI definitions: the rest of the tree
+        # is upstream, and linting it would report other people's YAML.
+        files: ^\.forgejo/.*\.ya?ml$
