@@ -11,6 +11,11 @@ repos:
   rev: v6.0.0
   hooks:
   - id: trailing-whitespace
+    # debian/patches holds unified diffs, where a context line for a blank
+    # line is a single space. Stripping it is not a whitespace cleanup, it
+    # corrupts the diff, so this one directory is out of scope. Added here
+    # rather than upstream because upstream has no debian/ to protect.
+    exclude: ^debian/patches/
   - id: end-of-file-fixer
   - id: check-docstring-first
   - id: check-yaml
@@ -62,10 +67,10 @@ repos:
     files: ^\.github/workflows/
     pass_filenames: false
 
-  - repo: https://github.com/adrienverge/yamllint
-    rev: v1.38.0
-    hooks:
-      - id: yamllint
-        # Scoped to this repository's own CI definitions: the rest of the tree
-        # is upstream, and linting it would report other people's YAML.
-        files: ^\.forgejo/.*\.ya?ml$
+- repo: https://github.com/adrienverge/yamllint
+  rev: v1.38.0
+  hooks:
+    - id: yamllint
+      # Scoped to this repository's own CI definitions: the rest of the tree
+      # is upstream, and linting it would report other people's YAML.
+      files: ^\.forgejo/.*\.ya?ml$
