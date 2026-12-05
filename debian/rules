@@ -19,9 +19,9 @@ export PYBUILD_TEST_ARGS=-p no:cacheprovider $(DEB_BUILD_OPTION_PARALLEL:%=-n %)
 	-k "not ($(SKIP))" $(NOBLE_TEST_ARGS) tests
 
 # Ubuntu 24.04's test tooling is older; none of these touch the library:
-# - no pytest-socket or pytest-freezer (debian/noble-drop removes them from
-#   its control file): drop the socket guard from upstream's addopts, and
-#   the tests that use the freezer fixture;
+# - no pytest-socket or pytest-freezer in its archive, so registry-upload
+#   falls back to a nocheck build-dep there: drop the socket guard from
+#   upstream's addopts, and the tests that use the freezer fixture;
 # - xdoctest 1.1.3 cannot run the README's top-level "await" examples;
 # - yarl there compares https://h:443/x and https://h/x unequal, which only
 #   test_sslaestransport's URL assertions notice.
