@@ -12,13 +12,23 @@ repos:
 
 - repo: https://github.com/astral-sh/uv-pre-commit
   # uv version.
-  rev: 0.13.5
+  # Pinned by COMMIT, not by the tag 0.13.5, which is what that tag
+  # pointed at on 2026-12-10. pre-commit clones this rev and runs its
+  # code, in CI as well as locally, and a tag can be moved by whoever
+  # controls the upstream repository. Bump by resolving the new tag:
+  #   git ls-remote https://github.com/astral-sh/uv-pre-commit 'refs/tags/<tag>^{}'
+  rev: eeca16c54e09b4d9a848259e46bae14737944348
   hooks:
     # Update the uv lockfile
     - id: uv-lock
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v6.0.0
+  # Pinned by COMMIT, not by the tag v6.0.0, which is what that tag
+  # pointed at on 2026-12-10. pre-commit clones this rev and runs its
+  # code, in CI as well as locally, and a tag can be moved by whoever
+  # controls the upstream repository. Bump by resolving the new tag:
+  #   git ls-remote https://github.com/pre-commit/pre-commit-hooks 'refs/tags/<tag>^{}'
+  rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c
   hooks:
   - id: trailing-whitespace
     # debian/patches holds unified diffs, where a context line for a blank
@@ -37,14 +47,24 @@ repos:
       - "--indent=4"
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.17.2
+  # Pinned by COMMIT, not by the tag v0.17.2, which is what that tag
+  # pointed at on 2026-12-10. pre-commit clones this rev and runs its
+  # code, in CI as well as locally, and a tag can be moved by whoever
+  # controls the upstream repository. Bump by resolving the new tag:
+  #   git ls-remote https://github.com/astral-sh/ruff-pre-commit 'refs/tags/<tag>^{}'
+  rev: f368fb366ff7f2f808dd324b83a6d32267799e19
   hooks:
     - id: ruff
       args: [--fix, --exit-non-zero-on-fix]
     - id: ruff-format
 
 - repo: https://github.com/PyCQA/doc8
-  rev: 'v2.0.0'
+  # Pinned by COMMIT, not by the tag v2.0.0, which is what that tag
+  # pointed at on 2026-12-10. pre-commit clones this rev and runs its
+  # code, in CI as well as locally, and a tag can be moved by whoever
+  # controls the upstream repository. Bump by resolving the new tag:
+  #   git ls-remote https://github.com/PyCQA/doc8 'refs/tags/<tag>^{}'
+  rev: 2a7a5eef1de341fab48019faf3de8a64ac2ad900
   hooks:
   - id: doc8
     additional_dependencies: [tomli]
@@ -78,7 +98,12 @@ repos:
     pass_filenames: false
 
 - repo: https://github.com/adrienverge/yamllint
-  rev: v1.38.0
+  # Pinned by COMMIT, not by the tag v1.38.0, which is what that tag
+  # pointed at on 2026-12-10. pre-commit clones this rev and runs its
+  # code, in CI as well as locally, and a tag can be moved by whoever
+  # controls the upstream repository. Bump by resolving the new tag:
+  #   git ls-remote https://github.com/adrienverge/yamllint 'refs/tags/<tag>^{}'
+  rev: cba56bcde1fdd01c1deb3f945e69764c291a6530
   hooks:
     - id: yamllint
       # Scoped to this repository's own CI definitions: the rest of the tree
