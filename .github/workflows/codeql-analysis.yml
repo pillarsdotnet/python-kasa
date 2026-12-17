@@ -23,6 +23,25 @@ concurrency:
 jobs:
   analyze:
     name: Analyze
+    # SKIPPED ON FORGEJO, where this cannot work and is not merely redundant.
+    # The runner resolves an action it has no full URL for against
+    # DEFAULT_ACTIONS_URL, which is data.forgejo.org here, and that carries no
+    # github/codeql-action -- so the job dies before CodeQL starts, with
+    # "unable to probe object format ... remote: Not found". Pointing the two
+    # steps at github.com would get them fetched and no further: CodeQL
+    # uploads its results through GitHub's code-scanning API, which Forgejo
+    # does not implement.
+    #
+    # The condition is on the server rather than on the branch because either
+    # trigger can reach here -- a push to master, which this fork's forge copy
+    # still carries, or the weekly schedule.
+    #
+    # LEFT IN PLACE RATHER THAN DELETED so that main keeps replaying cleanly
+    # onto upstream: rebase.yml rebases this repository's own commits onto
+    # upstream's tip on every push, and upstream edits this file whenever it
+    # bumps an action version. A guard added at the job header conflicts far
+    # less often than a deletion conflicts with every one of those edits.
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     env:
       CODEQL_ACTION_FILE_COVERAGE_ON_PRS: true
